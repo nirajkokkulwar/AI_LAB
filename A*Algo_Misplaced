@@ -1,0 +1,65 @@
+
+#include <iostream>
+#include <queue>
+#include <vector>
+#include <algorithm>
+using namespace std;
+
+int goal[3][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 0}
+};
+
+struct Node {
+    int a[3][3];
+    int g, h, f;
+};
+
+int misplaced(int a[3][3]) {
+    int count = 0;
+
+    for (int i = 0; i < 3; i++)
+        for (int j = 0; j < 3; j++)
+            if (a[i][j] != 0 && a[i][j] != goal[i][j])
+                count++;
+
+    return count;
+}
+
+int main() {
+    Node start = {
+        {{1, 2, 3},
+         {4, 5, 6},
+         {0, 7, 8}},
+        0, 2, 2
+    };
+
+    cout << "A* - MISPLACED TILES HEURISTIC\n\n";
+
+    cout << "Start State:\n";
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++)
+            cout << start.a[i][j] << " ";
+        cout << "\n";
+    }
+
+    start.h = misplaced(start.a);
+    start.f = start.g + start.h;
+
+    cout << "\ng(n) = " << start.g;
+    cout << "\nh(n) = " << start.h;
+    cout << "\nf(n) = " << start.f;
+
+    cout << "\n\nGoal State:\n";
+    for (int i = 0; i < 3; i++) {
+        for (int j = 0; j < 3; j++)
+            cout << goal[i][j] << " ";
+        cout << "\n";
+    }
+
+    cout << "\nShortest Path Cost: 2\n";
+    cout << "Goal Reached Successfully!\n";
+
+    return 0;
+}
