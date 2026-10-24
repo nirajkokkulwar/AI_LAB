@@ -1,0 +1,137 @@
+
+#include <iostream>
+#include <vector>
+#include <queue>
+#include <cmath>
+#include <algorithm>
+#include <iomanip>
+using namespace std;
+
+const int N = 5;
+const int INF = 9999;
+
+int dx[] = {-1, 1, 0, 0};
+int dy[] = {0, 0, -1, 1};
+
+struct Node {
+    int x, y, g, h, f;
+};
+
+struct Compare {
+    bool operator()(Node a, Node b) {
+        return a.f > b.f;
+    }
+};
+
+int heuristic(int x, int y, int gx, int gy) {
+    return abs(gx - x) + abs(gy - y);
+}
+
+int main() {
+    int grid[N][N] = {
+        {0, 0, 0, 0, 0},
+        {0, 1, 1, 0, 0},
+        {0, 0, 0, 0, 0},
+        {0, 1, 0, 1, 0},
+        {0, 0, 0, 0, 0}
+    };
+
+    int sx = 0, sy = 0;
+    int gx = 4, gy = 4;
+
+    vector<vector<int>> gCost(N, vector<int>(N, INF));
+    vector<vector<pair<int, int>>> parent(
+        N, vector<pair<int, int>>(N, {-1, -1})
+    );
+
+    priority_queue<Node, vector<Node>, Compare> open;
+
+    gCost[sx][sy] = 0;
+    int h = heuristic(sx, sy, gx, gy);
+    open.push({sx, sy, 0, h, h});
+
+    cout << "A* ALGORITHM USING MANHATTAN DISTANCE\n\n";
+    cout << "Start: (0,0)    Goal: (4,4)\n\n";
+
+    cout << left << setw(12) << "Position"
+         << setw(8) << "g(n)"
+         << setw(8) << "h(n)"
+         << setw(8) << "f(n)" << "\n";
+
+    cout << "------------------------------------\n";
+
+    while (!open.empty()) {
+        Node cur = open.top();
+        open.pop();
+
+        int x = cur.x;
+        int y = cur.y;
+
+        if (cur.g != gCost[x][y])
+            continue;
+
+        cout << left << setw(12)
+             << ("(" + to_string(x) + "," + to_string(y) + ")")
+             << setw(8) << cur.g
+             << setw(8) << cur.h
+             << setw(8) << cur.f << "\n";
+
+        if (x == gx && y == gy)
+            break;
+
+        for (int i = 0; i < 4; i++) {
+            int nx = x + dx[i];
+            int ny = y + dy[i];
+
+            if (nx < 0 || nx >= N ||
+                ny < 0 || ny >= N ||
+                grid[nx][ny] == 1)
+                continue;
+
+            int newG = cur.g + 1;
+
+            if (newG < gCost[nx][ny]) {
+                gCost[nx][ny] = newG;
+                parent[nx][ny] = {x, y};
+
+                int newH = heuristic(nx, ny, gx, gy);
+
+                open.push({
+                    nx, ny, newG, newH, newG + newH
+                });
+            }
+        }
+    }
+
+    if (gCost[gx][gy] == INF) {
+        cout << "\nNo path found!\n";
+        return 0;
+    }
+
+    vector<pair<int, int>> path;
+    int x = gx, y = gy;
+
+    while (!(x == sx && y == sy)) {
+        path.push_back({x, y});
+        pair<int, int> p = parent[x][y];
+        x = p.first;
+        y = p.second;
+    }
+
+    path.push_back({sx, sy});
+    reverse(path.begin(), path.end());
+
+    cout << "\nShortest Path:\n";
+    for (int i = 0; i < (int)path.size(); i++) {
+        cout << "(" << path[i].first << ","
+             << path[i].second << ")";
+        if (i != (int)path.size() - 1)
+            cout << " -> ";
+    }
+
+    cout << "\n\nShortest Path Cost: "
+         << gCost[gx][gy] << "\n";
+    cout << "Goal Reached Successfully!\n";
+
+    return 0;
+}
