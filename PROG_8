@@ -1,0 +1,27 @@
+
+#include <iostream>
+using namespace std;
+
+int main() {
+    bool entail=true;
+
+    cout << "P Q | KB | Query\n";
+
+    for(int p=0;p<=1;p++) {
+        for(int q=0;q<=1;q++) {
+
+            bool kb=(!p || q) && p;
+
+            cout << p << " " << q << " | "
+                 << kb << "  | " << q << endl;
+
+            if(kb && !q)
+                entail=false;
+        }
+    }
+
+    if(entail)
+        cout << "KB entails Query";
+    else
+        cout << "KB does not entail Query";
+}
