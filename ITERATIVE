@@ -1,0 +1,40 @@
+
+#include <iostream>
+using namespace std;
+
+bool dls(int node, int goal, int limit) {
+    if(node==goal)
+        return true;
+
+    if(limit==0)
+        return false;
+
+    // Example tree: each node has children 2*n and 2*n+1
+    for(int child=2*node;child<=2*node+1;child++) {
+        if(child<=31 && dls(child,goal,limit-1))
+            return true;
+    }
+
+    return false;
+}
+
+int main() {
+    int start=1, goal, maxDepth;
+
+    cout << "Enter goal node: ";
+    cin >> goal;
+
+    cout << "Enter maximum depth: ";
+    cin >> maxDepth;
+
+    for(int depth=0;depth<=maxDepth;depth++) {
+        cout << "Searching at depth " << depth << endl;
+
+        if(dls(start,goal,depth)) {
+            cout << "Goal Found!";
+            return 0;
+        }
+    }
+
+    cout << "Goal Not Found";
+}
