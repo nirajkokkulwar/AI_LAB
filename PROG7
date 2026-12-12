@@ -1,0 +1,56 @@
+
+#include <iostream>
+#include <cstdlib>
+#include <cmath>
+#include <ctime>
+using namespace std;
+
+int board[8];
+
+int conflicts() {
+    int c=0;
+    for(int i=0;i<8;i++)
+        for(int j=i+1;j<8;j++)
+            if(board[i]==board[j] ||
+               abs(board[i]-board[j])==j-i)
+                c++;
+    return c;
+}
+
+int main() {
+    srand(time(0));
+
+    for(int i=0;i<8;i++)
+        board[i]=rand()%8;
+
+    double T=100;
+
+    while(T>0.1 && conflicts()!=0) {
+        int col=rand()%8;
+        int old=board[col];
+        int current=conflicts();
+
+        board[col]=rand()%8;
+        int next=conflicts();
+
+        int change=next-current;
+
+        if(change>0) {
+            double probability=exp(-change/T);
+            double r=(double)rand()/RAND_MAX;
+
+            if(r>probability)
+                board[col]=old;
+        }
+
+        T=T*0.95;
+    }
+
+    if(conflicts()==0) {
+        cout << "Solution Found!\n";
+        for(int i=0;i<8;i++)
+            cout << board[i] << " ";
+    }
+    else
+        cout << "Solution Not Found";
+}
