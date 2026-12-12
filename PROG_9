@@ -1,0 +1,32 @@
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+int main() {
+    string p1,p2,a,b;
+
+    cout << "Enter first predicate: ";
+    cin >> p1 >> a;
+
+    cout << "Enter second predicate: ";
+    cin >> p2 >> b;
+
+    if(p1!=p2) {
+        cout << "Unification Failed";
+    }
+    else if(a==b) {
+        cout << "Already Unified";
+    }
+    else if(a[0]>='a' && a[0]<='z') {
+        cout << a << " = " << b;
+        cout << "\nUnification Successful";
+    }
+    else if(b[0]>='a' && b[0]<='z') {
+        cout << b << " = " << a;
+        cout << "\nUnification Successful";
+    }
+    else {
+        cout << "Unification Failed";
+    }
+}
